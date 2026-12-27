@@ -23,7 +23,7 @@ I love turning coffee into code, designing PCB layouts that my future self will 
 Technologies:
 - Languages: C/C++, x86 Assembly  
 - Embedded Systems: STM32, ESP32, Arduino  
-- PCB Design: Altium Designer  
+- PCB Design: Altium Designer, Kicad 
 - Tools: VS Code, Arduino IDE, Keil C, Altium Designer  
 
 Also into:
