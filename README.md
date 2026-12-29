@@ -2,7 +2,7 @@
 
 **[Check out my funny little shop ↗](https://payhip.com/NioDanTools)**
 
-I make $1 apps for oddly specific things, like turning a good day into a receipt.
+I make apps for oddly specific things, like turning a good day into a receipt.
 
 ## About me
 
