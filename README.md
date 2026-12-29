@@ -14,6 +14,10 @@
 
 **Bạn cần sửa lỗi firmware hoặc đọc dữ liệu Modbus?** [Gửi mình mô tả lỗi](mailto:quyet1hai@gmail.com?subject=IoT%20-%20Bao%20gia), tên thiết bị và vài dòng log đã ẩn thông tin riêng tư. Mình sẽ báo giá theo từng việc.
 
+## [Nio Modbus Pro · Try the free simulator](https://github.com/NioDan-F/NioDan-F/tree/main/nio-modbus-pro/)
+
+Plot Modbus register trends and export timestamped CSV files. Offline USB–RS485 beta available for evaluation by request.
+
 ## About me
 
 <a href="mailto:quyet1hai@gmail.com">
