@@ -16,9 +16,11 @@
 
 ## [Nio Modbus Pro · Try the free simulator](https://github.com/NioDan-F/NioDan-F/tree/main/nio-modbus-pro/)
 
-Need a CSV of changing registers? I built Nio Modbus Pro to plot one RTU device and export timestamped readings locally in desktop Chrome or Edge. [Preview 30 simulated samples](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv).
+Record Modbus RTU or TCP readings on Windows and review logs in desktop Chrome or Edge. [Preview 30 simulated samples](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv).
 
-**[Buy Nio Modbus Pro beta on Payhip · US$10](https://payhip.com/b/PwkqZ)** · Single user, one-time purchase. For supervised bench evaluation. Physical RS-485 testing is pending.
+[Modbus Pro v0.2 Beta · US$15](https://payhip.com/b/PwkqZ) · [CSV Analyzer v0.1 Beta · US$9](https://payhip.com/b/XxFu9) · [Both apps · US$19](https://payhip.com/b/FRfiX)
+
+One-time purchase for one user. The bundle saves US$5. The Windows logger is unsigned. Tested with simulated data and loopback TCP only. Physical device testing is pending. For supervised bench evaluation only.
 
 **Tiếng Việt** · Dùng thử miễn phí với dữ liệu mô phỏng trước khi mua. Bản beta chỉ đọc thanh ghi, chưa kiểm thử trên thiết bị thật.
 
