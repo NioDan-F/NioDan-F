@@ -1,4 +1,4 @@
-# Quyet Ba · Embedded systems & IoT
+# Quyet Ba · Engineer
 
 **[Check out my funny little shop ↗](https://payhip.com/NioDanTools)**
 
