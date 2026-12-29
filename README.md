@@ -18,6 +18,8 @@
 
 Record Modbus RTU or TCP readings on Windows and review logs in desktop Chrome or Edge. [Preview 30 simulated samples](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv).
 
+**Launch offer · Enter `NIO50` at checkout for 50% off.** Limited to the first 20 redemptions across the store. [Check the bundle on Payhip](https://payhip.com/b/FRfiX) and verify the discounted total before paying.
+
 [Modbus Pro v0.2 Beta · US$15](https://payhip.com/b/PwkqZ) · [CSV Analyzer v0.1 Beta · US$9](https://payhip.com/b/XxFu9) · [Both apps · US$19](https://payhip.com/b/FRfiX)
 
 One-time purchase for one user. The bundle saves US$5. The Windows logger is unsigned. Tested with simulated data and loopback TCP only. Physical device testing is pending. For supervised bench evaluation only.
