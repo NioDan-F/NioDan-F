@@ -16,7 +16,11 @@
 
 ## [Nio Modbus Pro · Try the free simulator](https://github.com/NioDan-F/NioDan-F/tree/main/nio-modbus-pro/)
 
-Plot Modbus register trends and export timestamped CSV files. Offline USB–RS485 beta available for evaluation by request.
+Need a CSV of changing registers? I built Nio Modbus Pro to plot one RTU device and export timestamped readings locally in desktop Chrome or Edge. [Preview 30 simulated samples](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv).
+
+**[Buy Nio Modbus Pro beta on Payhip · US$10](https://payhip.com/b/PwkqZ)** · Single user, one-time purchase. For supervised bench evaluation. Physical RS-485 testing is pending.
+
+**Tiếng Việt** · Dùng thử miễn phí với dữ liệu mô phỏng trước khi mua. Bản beta chỉ đọc thanh ghi, chưa kiểm thử trên thiết bị thật.
 
 ## About me
 
