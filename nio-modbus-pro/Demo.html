@@ -1,0 +1,69 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Nio Modbus Pro • RTU recorder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#eef4f7;font:15px/1.55 system-ui}main{max-width:1070px;margin:auto;padding:4vw 3vw}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}b,small,label{color:#9db5c3}h1{font-size:29px;letter-spacing:-1px;margin:0}em{color:#66ebcb;font-style:normal}section{background:#182530;border:1px solid #30414d;border-radius:16px;padding:20px;margin:16px 0}input,button,select,a{background:#0f1b24;border:1px solid #405462;padding:10px;color:white;border-radius:8px;font:inherit}label{display:grid;gap:5px;font-size:13px}button,a{cursor:pointer;text-decoration:none}#run,a{background:#66ebcb;color:#10242a;font-weight:700}button:disabled{opacity:.45;cursor:default}input{width:105px}#v{font:600 42px monospace;color:#66ebcb}canvas{width:100%;height:230px}table{width:100%;text-align:left;font:14px/1.9 monospace}td,th{border-bottom:1px solid #31414d}#msg{color:#ffcf87}#spread{margin-left:auto}p{color:#bcd0db}section{overflow:auto}
+</style><main><header><h1><em>∿</em> Nio Modbus <em>Pro</em></h1><b>RTU RECORDER &nbsp; / &nbsp; 0.1 BETA</b></header>
+<section><b>INTERACTIVE DEMO · SIMULATED DATA ONLY</b><p>Record a test session and export CSV. The offline beta adds one real USB–RS485 device via Web Serial in desktop Chrome or Edge. Hardware validation is pending.</p><a href="mailto:quyet1hai@gmail.com?subject=Nio%20Modbus%20Pro%20beta&body=Device%20model%3A%20%0AAdapter%3A%20%0AOperating%20system%3A%20">Request beta · US$19</a><p>One user, one-time purchase. Email for compatibility review and a PayPal invoice before purchase. Manual delivery by email.</p></section>
+<section><div class=row id=settings>
+<label>Source<select id=mode><option value=sim>Simulator</option></select></label>
+<label>Unit ID<input id=unit type=number value=1 min=1 max=247></label>
+<label>Function<select id=fc><option value=3>03 Holding</option><option value=4>04 Input</option></select></label>
+<label>Offset (0-based)<input id=addr type=number min=0 max=65535 value=0></label>
+<label>Words<input id=count type=number min=1 max=32 value=4></label>
+<label>Interval (s)<input id=delay type=number min=1 max=60 value=2></label>
+
+</div><p id=msg role=status>Ready · Starting a new run replaces the current log.</p>
+<div class=row><button id=run>Start recording</button><button id=stop disabled>Stop</button><button id=save disabled>Export CSV</button><small id=total>0 / 50,000 samples</small></div></section>
+<section><div class=row><label>Trend · raw uint16<select id=channel><option>First register</option></select></label><span id=v>—</span><small id=spread>Last 120 samples</small></div>
+<canvas width=960 height=230 id=plot></canvas>
+<table><thead><tr><th>Offset</th><th>Hex</th><th>Unsigned</th><th>Signed</th></tr></thead><tbody id=data></tbody></table></section>
+<small>Local only · Keep this tab open and awake. Export before closing. Intervals are approximate. CSV uses UTC timestamps and raw unsigned values.</small></main>
+<script>
+const $=id=>document.getElementById(id)
+let rows=[],cfg,busy=false,halt=false,wake,port
+function number(id){let el=$(id);if(!el.value||!el.checkValidity())throw Error('Check '+el.parentNode.firstChild.textContent);return +el.value}
+function config(){let c={unit:number('unit'),fc:number('fc'),addr:number('addr'),count:number('count'),delay:number('delay'),mode:$('mode').value};if(c.addr+c.count>65536)throw Error('Last offset exceeds 65535');return c}
+
+function draw(){
+let i=$('channel').selectedIndex,a=rows.slice(-120).map(r=>r[i+1]),last=rows.at(-1)
+if(!last)return
+let lo=Math.min(...a),hi=Math.max(...a),ctx=$('plot').getContext('2d')
+$('spread').textContent='Min '+lo+'   /   Max '+hi+'   ·   '+a.length+' recent samples'
+$('v').textContent=a.at(-1)
+ctx.clearRect(0,0,960,230);ctx.strokeStyle='#354653';ctx.lineWidth=1
+for(let y=15;y<=215;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke()}
+ctx.strokeStyle='#66ebcb';ctx.lineWidth=3;ctx.beginPath()
+a.forEach((n,j)=>{let x=5+j*950/Math.max(1,a.length-1),y=hi===lo?115:215-200*(n-lo)/(hi-lo);ctx.lineTo(x,y);if(j===a.length-1){ctx.stroke();ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle='#66ebcb';ctx.fill()}})
+$('data').innerHTML=last.slice(1).map((n,j)=>'<tr><td>'+(cfg.addr+j)+'</td><td>0x'+n.toString(16).toUpperCase().padStart(4,'0')+'</td><td>'+n+'</td><td>'+(n>32767?n-65536:n)+'</td></tr>').join('')
+}
+$('channel').onchange=draw
+$('stop').onclick=()=>{halt=true;wake?.();$('msg').textContent='Stopping…'}
+$('run').onclick=async()=>{
+if(busy)return
+let c;try{c=config()}catch(e){$('msg').textContent=e.message;return}
+if(rows.length&&!confirm('Replace the previous recording? Export first to keep it.'))return
+busy=true;halt=false
+let lock=v=>{document.querySelectorAll('#settings input,#settings select,#run').forEach(el=>el.disabled=v);$('stop').disabled=!v}
+lock(true)
+try{
+$('msg').textContent='Connecting…'
+
+if(halt){$('msg').textContent='Cancelled';return}
+cfg=c;rows=[];$('save').disabled=true;$('total').textContent='0 samples';$('data').textContent='';$('v').textContent='—';$('spread').textContent='';$('plot').getContext('2d').clearRect(0,0,960,230)
+$('channel').replaceChildren(...Array.from({length:c.count},(_,j)=>new Option('Offset '+(c.addr+j),j)))
+while(!halt&&rows.length<50000){
+let start=Date.now()
+let values=Array.from({length:c.count},(_,j)=>Math.round(1200+j*800+130*Math.sin(rows.length/5+j)+Math.random()*20))
+if(halt)break
+rows.push([new Date().toISOString(),...values]);draw();$('save').disabled=false;$('total').textContent=rows.length+' / 50,000 samples'
+$('msg').textContent=(c.mode==='sim'?'SIMULATED':'RTU')+' · Last update '+new Date().toLocaleTimeString()
+if(rows.length<50000)await new Promise(resolve=>{let timer=setTimeout(resolve,Math.max(100,c.delay*1000-Date.now()+start));wake=()=>{clearTimeout(timer);resolve()}})
+}
+$('msg').textContent='Stopped · '+c.mode+' · Export to keep this recording.'
+}catch(e){$('msg').textContent='Stopped · '+e.message}
+finally{if(port){try{await port.close()}catch{}port=null}busy=false;lock(false)}
+}
+$('save').onclick=()=>{
+let csv=['utc,'+Array.from({length:cfg.count},(_,j)=>cfg.mode+'_unit'+cfg.unit+'_fc'+cfg.fc+'_offset'+(cfg.addr+j)).join(','),...rows.map(r=>r.join(','))].join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Nio-'+cfg.mode+'-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+window.onbeforeunload=e=>{if(busy||rows.length){e.preventDefault();e.returnValue=true}}
+</script></html>
