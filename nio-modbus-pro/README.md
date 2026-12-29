@@ -2,7 +2,9 @@
 
 **From one USB–RS485 adapter to a timestamped CSV.** Inspect a changing register, switch between traces and keep the full recording on your computer.
 
-[Download the free simulator](https://github.com/NioDan-F/NioDan-F/raw/refs/heads/main/nio-modbus-pro/Demo.html) · [Ask about the US$10 beta](mailto:quyet1hai@gmail.com?subject=Nio%20Modbus%20Pro%20beta)
+[Download the free simulator](https://github.com/NioDan-F/NioDan-F/raw/refs/heads/main/nio-modbus-pro/Demo.html) · [Preview sample CSV](sample.csv) · [Buy the beta on Payhip · US$10](https://payhip.com/b/PwkqZ)
+
+The sample shows 30 simulated readings at two-second intervals. Each row contains a UTC timestamp and two raw register values. Open it on GitHub to check the columns before downloading anything.
 
 Save Demo.html and open it in desktop Chrome or Edge. Press **Start recording**, wait 10 seconds, select another offset, then stop and export. This public copy generates simulated data only.
 
