@@ -1,4 +1,20 @@
-# Hello World,
+# Quyet Ba · Embedded systems & IoT
+
+**Available for freelance work · Nhận dự án nhỏ từ xa**
+
+[Email me about a project](mailto:quyet1hai@gmail.com?subject=Embedded%20project) · [Smart home demo and firmware](https://github.com/NioDan-F/Smarthome-Firebase) · [Try my engineering tools](https://niodan-f.github.io/nio-engineering-toolkit/)
+
+| Need help with | What I can deliver |
+| --- | --- |
+| ESP32 or STM32 firmware | Review one reproducible bug, explain the likely cause and outline a test plan |
+| ESP32 and Firebase | Connect one sensor to a live dashboard and document the setup |
+| Modbus data | Decode a sample register dump and prepare a reusable CSV conversion script |
+
+**For a quote**, email your board or device model, expected result and a short sanitized log. I’ll confirm scope, price and timing before work begins. Please keep credentials and private code out of public issues.
+
+**Bạn cần sửa lỗi firmware hoặc đọc dữ liệu Modbus?** [Gửi mình mô tả lỗi](mailto:quyet1hai@gmail.com?subject=IoT%20-%20Bao%20gia), tên thiết bị và vài dòng log đã ẩn thông tin riêng tư. Mình sẽ báo giá theo từng việc.
+
+## About me
 
 <a href="mailto:quyet1hai@gmail.com">
   <img align="left" alt="Email - Quyet" width="25px" src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/gmail.svg"/>
